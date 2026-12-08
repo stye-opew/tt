@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Card</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f3f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card {
+    background: white;
+    width: 320px;
+    padding: 30px 20px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 25px #0002;
+}
+
+h2 {
+    color: #111;
+    margin-bottom: 25px;
+}
+
+.name {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.info {
+    color: #555;
+    margin: 12px 0;
+}
+
+.qr {
+    margin-top: 20px;
+}
+
+.qr img {
+    width: 180px;
+    height: 180px;
+}
+
+.footer {
+    font-size: 12px;
+    color: #999;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>STUDENT CARD</h2>
+
+    <div class="name">Aziza Alrashdi</div>
+
+    <div class="info">
+        Student ID: 22f23205
+    </div>
+
+    <div class="info">
+        Computer Science in Data Analysis
+    </div>
+
+    <div class="qr">
+        <img id="qrcode" alt="Student QR Code">
+    </div>
+
+    <div class="footer">
+        Digital Student Identity
+    </div>
+</div>
+
+<script>
+const student = {
+    name: "Aziza Alrashdi",
+    id: "22f23205",
+    major: "Computer Science in Data Analysis"
+};
+
+const data = JSON.stringify(student);
+
+document.getElementById("qrcode").src =
+    "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="
+    + encodeURIComponent(data);
+</script>
+
+</body>
+</html>
